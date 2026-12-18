@@ -15,6 +15,7 @@ from .commands import resolve as cmd_resolve
 from .commands import authcmd as cmd_auth
 from .commands import schema_cmd as cmd_schema
 from .commands import recall as cmd_recall
+from .commands import recall_cue as cmd_recall_cue
 from .commands import index as cmd_index
 from .commands import graph as cmd_graph
 from .commands import storecmd as cmd_store
@@ -350,7 +351,7 @@ def schema_upgrade_cmd(
 
 @main.group("recall")
 def recall_group() -> None:
-    """Discover (recall run), inspect, validate, activate, or index SCHEMA 2.0 recall."""
+    """Discover (recall run), inspect, validate, activate, or index SCHEMA 2.0 recall; recall cue lists pages to re-read before an action."""
 
 
 @recall_group.command("run")
@@ -406,6 +407,21 @@ def recall_run_cmd(
             root, query, limit, as_json, engine, include_exits, profile, allow_partial, scope, rrf_k
         )
     )
+
+
+@recall_group.command("cue")
+@click.argument("action")
+@click.option("--root", default=None, help="Atlas store root (default: cwd)")
+@click.option("--limit", type=click.IntRange(min=1), default=10, show_default=True, help="max hits (at least 1)")
+@click.option(
+    "--include-exits",
+    is_flag=True,
+    help="include kva/status terminated|deprecated|superseded pages",
+)
+@click.option("--json", "as_json", is_flag=True, help="machine-readable output")
+def recall_cue_cmd(action: str, root: str | None, limit: int, include_exits: bool, as_json: bool) -> None:
+    """List pages to re-read before ACTION (their recall_when names it; read-only)."""
+    raise SystemExit(cmd_recall_cue.run_cue(root, action, limit, include_exits, as_json))
 
 
 @recall_group.command("profiles")

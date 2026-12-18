@@ -10,6 +10,10 @@ path_id: recall
 
 Need knowledge from an Atlas (skill process memory or project store).
 
+Also before an action that the store cues with `recall_when` (for example merge,
+release, delete, publish): see **Action cue** below. Boot-time recall does not
+cover it.
+
 ## Layers (do not merge)
 
 | Name | Layer | Job |
@@ -17,6 +21,7 @@ Need knowledge from an Atlas (skill process memory or project store).
 | `path: recall` | B17 protocol | Card, form the ask, search, rewrite once, select, read, hop, receipt |
 | `atlas recall run` | CLI tool | Ranked hits + traffic payload (text and topic questions) |
 | `atlas graph nodes\|edges\|neighbours` | CLI tool | Read-only structure (structural questions) |
+| `atlas recall cue` | CLI tool | Read-only list of pages whose `recall_when` names an action |
 
 Card `path` is always `recall` for retrieval. **Routing inside this path:** text and topic questions use `atlas recall run`; structural questions (which pages link to X, neighbours of a page, children of a work hub, nodes by frontmatter field) use `atlas graph nodes|edges|neighbours` instead — see `references/graph.md`. Do not add a peer path named search or graph. SCHEMA 2.0 recall (`--profile`, `--allow-partial`) is configured on path `configure`, not here.
 
@@ -75,6 +80,33 @@ Other paths (remember, work, landscape, an Autogenesis Run) may call `atlas reca
 9. **Expand** via authoritative `relates_to` (`path` + `kind`) on the hit or page. Body `## Related` is only a mirror. `atlas graph neighbours <page> --root <root> --json` gives the same `relates_to` expansion as structured JSON (direction, kind and hop per edge); see `references/graph.md`.
 10. **Never** treat `staging/` as an answer source.
 11. **Answer** from claims on those pages, citing paths. If nothing relevant → honest **gap**. After the one rewrite search, stop. A grep spiral is not allowed.
+
+## Action cue
+
+A lesson, decision, or recipe that guards an action may list it in the
+optional frontmatter key `recall_when` (short lowercase verbs). Agents recall at
+the start of a task, then act; the guard must be in context at the moment of
+the action, not only at boot.
+
+1. Before an action the store may cue (merge, release, delete, publish, push,
+   or any verb the store uses), run:
+   ```bash
+   python3 <atlas-skill>/scripts/atlas.py recall cue <action> --root <root> --json
+   ```
+   It is read-only and needs no index. It lists live pages whose `recall_when`
+   contains the action (case-insensitive), newest `created` first, with path,
+   type, title, and description. Pages in an exit state (`kva`/`status`
+   terminated, deprecated, superseded) are hidden unless `--include-exits`.
+   `--limit N` (default 10) caps the list. Exit 0 with or without hits; exit 2
+   for an empty action or a root without a readable contract.
+2. **Read** every hit's description; open the page when the description does not
+   settle what to do. Follow `supersedes` per step 9.
+3. **Act** only after the hits are applied, and name the paths you applied in
+   the receipt. `count: 0` means no guard is recorded for that action; it is not
+   permission to skip other checks.
+
+The cue is an exact match on the normalised verb, not a search. Use
+`atlas recall run` for questions.
 
 ## Preferred engine
 

@@ -192,6 +192,8 @@ python3 <atlas-skill>/scripts/atlas.py recall run "..." --root <atlas> [--engine
                        # query tokens: type: kva: status: work_id: path:
                        # --scope mesh: federated recall over the atlas-mesh.json members (tiered RRF, k 1-1000, default 60); --profile and --allow-partial are store scope only (each exits 2 with --scope mesh); --limit 0 = all hits
 python3 <atlas-skill>/scripts/atlas.py schema upgrade --to 2.0 --root <atlas> [--dry-run|--apply]
+python3 <atlas-skill>/scripts/atlas.py recall cue <action> --root <atlas> [--limit N] [--include-exits] [--json]
+                       # read-only: live pages whose recall_when lists <action>; run before that action (path recall, Action cue)
 python3 <atlas-skill>/scripts/atlas.py recall status|profiles|show|validate|activate|disable --root <atlas>
 # index verbs all take [--root <dir>] [--json]; `index build` replaces deprecated `recall index build`
 python3 <atlas-skill>/scripts/atlas.py index set <grep|bm25|nanograph> [--store <id> | --default] [--build]

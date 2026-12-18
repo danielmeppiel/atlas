@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+- Added action-cued recall. A `lesson`, `decision`, or `recipe` may list the
+  actions it guards in the optional frontmatter key `recall_when` (a list of
+  short lowercase verbs such as `merge` or `release`). The new read-only
+  `atlas recall cue <action> --root R [--limit N] [--include-exits] [--json]`
+  lists live pages whose `recall_when` names the action, newest first, with
+  path, type, title and description, so an agent can re-read the guard at the
+  moment of the action instead of only at the start of a task. It needs no
+  index, hides exit-state pages unless `--include-exits`, exits 0 with or
+  without hits and 2 for an empty action or an unreadable store. On schema 1.0
+  stores the flow form `recall_when: [merge, release]` is accepted too. Path
+  `recall` gains an Action cue step; path `remember`, the contract notes and
+  the lesson, decision and recipe templates mention the key. No compile rule
+  changes: the key stays optional.
+
 ## 0.14.2 - 2026-12-14
 
 - Restored okf as a marketplace dependency (`okf@atlas`), matching 0.13.1.

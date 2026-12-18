@@ -159,7 +159,8 @@
       "Types are recommendations, not a closed enum (OKF freedom).",
       "The memory episode type id is memory; page is not a type id.",
       "origin (recommended): internal | third-party | user | derived",
-      "sensitivity (recommended): public | internal | restricted"
+      "sensitivity (recommended): public | internal | restricted",
+      "recall_when (optional; lesson, decision, recipe): list of short lowercase action verbs (merge, release, ...); atlas recall cue <action> lists live pages that name the action"
     ]
   },
   "memory": {"rung": "info", "layers": ["frame", "gist", "memory"], "legacy_types": ["document"], "$comment": "Optional. Absent rung means info. Written only by path schema (atlas schema memory-rung)."},
